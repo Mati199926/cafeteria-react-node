@@ -1,0 +1,207 @@
+/* ===== Pantalla ===== */
+
+.empleados-container {
+  min-height: 100vh;
+  width: 100%;
+  padding: 40px;
+
+  background: url("https://images.unsplash.com/photo-1509042239860-f550ce710b93")
+    no-repeat center center/cover;
+
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Overlay oscuro */
+.empleados-overlay {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(8px);
+  background: rgba(120, 0, 0, 0.65);
+}
+
+/* ===== Contenido ===== */
+
+.empleados-content {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 1200px;
+
+  background: rgba(255, 255, 255, 0.96);
+
+  border-radius: 22px;
+
+  padding: 40px;
+
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+
+  animation: fadeIn 0.7s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Títulos ===== */
+
+.empleados-title {
+  font-size: 34px;
+  color: #b30000;
+  margin-bottom: 10px;
+}
+
+.empleados-subtitle {
+  color: #666;
+  margin-bottom: 35px;
+}
+
+/* ===== Formulario ===== */
+
+.empleados-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+  gap: 15px;
+
+  margin-bottom: 40px;
+}
+
+.empleados-form input,
+.empleados-form select,
+.empleado-card input,
+.empleado-card select {
+  padding: 14px;
+
+  border-radius: 12px;
+
+  border: 1px solid #ddd;
+
+  font-size: 14px;
+
+  transition: 0.3s;
+}
+
+.empleados-form input:focus,
+.empleados-form select:focus,
+.empleado-card input:focus,
+.empleado-card select:focus {
+  outline: none;
+  border-color: #b30000;
+  box-shadow: 0 0 8px rgba(179, 0, 0, 0.3);
+}
+
+/* ===== Botones ===== */
+
+.btn-primary {
+  background: linear-gradient(135deg, #b30000, #ff1a1a);
+
+  color: white;
+
+  border: none;
+
+  border-radius: 12px;
+
+  padding: 14px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(179, 0, 0, 0.35);
+}
+
+.btn-secondary {
+  background: white;
+
+  border: 2px solid #b30000;
+
+  color: #b30000;
+
+  border-radius: 12px;
+
+  padding: 12px 18px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.btn-secondary:hover {
+  background: #b30000;
+  color: white;
+}
+
+/* ===== Tarjetas ===== */
+
+.empleados-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.empleado-card {
+  display: grid;
+
+  grid-template-columns:
+    1fr
+    1fr
+    180px
+    130px
+    130px;
+
+  gap: 12px;
+
+  align-items: center;
+
+  background: #fafafa;
+
+  padding: 18px;
+
+  border-radius: 16px;
+
+  border: 1px solid #eee;
+
+  transition: 0.3s;
+}
+
+.empleado-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Texto aviso */
+
+.aviso {
+  color: red;
+  font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .empleado-card {
+    grid-template-columns: 1fr;
+  }
+}
